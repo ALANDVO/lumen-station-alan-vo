@@ -1,6 +1,14 @@
 # Changelog
 
-## 1.7.0 — work-in-progress checkpoint
+## 1.8.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.7.1 — work-in-progress checkpoint
+
+### Added
+- Added `quiet_mode` support to OpenCode V2 MCP config generation (`generate_opencode_v2_mcp_config`)
+- Added test `test_generate_opencode_v2_mcp_config_quiet_mode` verifying quiet mode omits `LUMEN_STATION_URL` env var
 
 Partial code published for continued development. Known issues: STATUS.md.
 
