@@ -393,17 +393,19 @@ def generate_claude_code_hooks(server_url: str = "http://127.0.0.1:8000", quiet_
     return hooks_config
 
 
-def generate_opencode_v2_mcp_config(server_url: str = "http://127.0.0.1:8000") -> Dict[str, Any]:
+def generate_opencode_v2_mcp_config(server_url: str = "http://127.0.0.1:8000", quiet_mode: bool = False) -> Dict[str, Any]:
     """Generate OpenCode V2 MCP server configuration."""
+    server_config: Dict[str, Any] = {
+        "command": "npx",
+        "args": ["-y", "supergateway", "--stdio", f"{server_url}/mcp"],
+    }
+    if not quiet_mode:
+        server_config["env"] = {
+            "LUMEN_STATION_URL": server_url,
+        }
     return {
         "mcpServers": {
-            "lumen-station": {
-                "command": "npx",
-                "args": ["-y", "supergateway", "--stdio", f"{server_url}/mcp"],
-                "env": {
-                    "LUMEN_STATION_URL": server_url,
-                },
-            }
+            "lumen-station": server_config,
         }
     }
 
@@ -565,7 +567,7 @@ def generate_platform_adapter(
     if platform == "claude-code":
         result["configuration"] = generate_claude_code_hooks(server_url, quiet_mode)
     elif platform == "opencode":
-        result["configuration"] = generate_opencode_v2_mcp_config(server_url)
+        result["configuration"] = generate_opencode_v2_mcp_config(server_url, quiet_mode)
     elif platform == "pi":
         result["configuration"] = generate_pi_mcp_config(server_url)
     elif platform == "antigravity":

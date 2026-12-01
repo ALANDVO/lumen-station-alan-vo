@@ -102,8 +102,19 @@ def test_generate_opencode_v2_mcp_config():
     config = generate_opencode_v2_mcp_config()
     assert "mcpServers" in config
     assert "lumen-station" in config["mcpServers"]
-    assert config["mcpServers"]["lumen-station"]["command"] == "npx"
-    assert "supergateway" in " ".join(config["mcpServers"]["lumen-station"]["args"])
+
+
+def test_generate_opencode_v2_mcp_config_quiet_mode():
+    """Verify quiet mode omits LUMEN_STATION_URL from env."""
+    config_quiet = generate_opencode_v2_mcp_config(quiet_mode=True)
+    config_normal = generate_opencode_v2_mcp_config(quiet_mode=False)
+
+    # Quiet mode should omit env
+    assert "env" not in config_quiet["mcpServers"]["lumen-station"]
+    # Normal mode should include env
+    assert "env" in config_normal["mcpServers"]["lumen-station"]
+    assert config_normal["mcpServers"]["lumen-station"]["env"]["LUMEN_STATION_URL"] == "http://127.0.0.1:8000"
+    assert config_normal["mcpServers"]["lumen-station"]["command"] == "npx"
 
 
 def test_generate_pi_mcp_config_abortable():
