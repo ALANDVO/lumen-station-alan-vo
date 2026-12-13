@@ -510,29 +510,38 @@ def generate_gemini_cli_config(server_url: str = "http://127.0.0.1:8000", quiet_
     return config
 
 
-def generate_vscode_copilot_mcp(server_url: str = "http://127.0.0.1:8000") -> Dict[str, Any]:
+def generate_vscode_copilot_mcp(server_url: str = "http://127.0.0.1:8000", quiet_mode: bool = False) -> Dict[str, Any]:
     """Generate VS Code Copilot MCP configuration."""
+    server_config: Dict[str, Any] = {
+        "command": "npx",
+        "args": ["-y", "supergateway", "--stdio", f"{server_url}/mcp"],
+    }
+    if not quiet_mode:
+        server_config["env"] = {
+            "LUMEN_STATION_URL": server_url,
+        }
     return {
         "mcp": {
             "servers": {
-                "lumen-station": {
-                    "type": "stdio",
-                    "command": "npx",
-                    "args": ["-y", "supergateway", "--stdio", f"{server_url}/mcp"],
-                }
+                "lumen-station": server_config,
             }
         }
     }
 
 
-def generate_zed_mcp(server_url: str = "http://127.0.0.1:8000") -> Dict[str, Any]:
+def generate_zed_mcp(server_url: str = "http://127.0.0.1:8000", quiet_mode: bool = False) -> Dict[str, Any]:
     """Generate Zed Editor MCP configuration."""
+    server_config: Dict[str, Any] = {
+        "command": "npx",
+        "args": ["-y", "supergateway", "--stdio", f"{server_url}/mcp"],
+    }
+    if not quiet_mode:
+        server_config["env"] = {
+            "LUMEN_STATION_URL": server_url,
+        }
     return {
         "mcp_servers": {
-            "lumen-station": {
-                "command": "npx",
-                "args": ["-y", "supergateway", "--stdio", f"{server_url}/mcp"],
-            }
+            "lumen-station": server_config,
         }
     }
 
@@ -577,9 +586,9 @@ def generate_platform_adapter(
     elif platform == "gemini-cli":
         result["configuration"] = generate_gemini_cli_config(server_url, quiet_mode)
     elif platform == "vscode-copilot":
-        result["configuration"] = generate_vscode_copilot_mcp(server_url)
+        result["configuration"] = generate_vscode_copilot_mcp(server_url, quiet_mode)
     elif platform == "zed":
-        result["configuration"] = generate_zed_mcp(server_url)
+        result["configuration"] = generate_zed_mcp(server_url, quiet_mode)
     else:
         result["configuration"] = {"error": f"Unknown platform: {platform}"}
 

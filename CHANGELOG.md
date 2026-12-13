@@ -1,6 +1,18 @@
 # Changelog
 
+## 1.9.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.8.0 — work-in-progress checkpoint
+## 1.8.1 — work-in-progress checkpoint
+
+### Added
+- Added `quiet_mode` parameter to `generate_vscode_copilot_mcp` and `generate_zed_mcp` functions in `backend/app/services/platform_adapters.py` for consistency with other platform generators. When `quiet_mode=True`, the `LUMEN_STATION_URL` environment variable is omitted from MCP configuration.
+
+### Changed
+- Updated `generate_platform_adapter` to pass `quiet_mode` through to `generate_vscode_copilot_mcp` and `generate_zed_mcp`
+
 
 Partial code published for continued development. Known issues: STATUS.md.
 
