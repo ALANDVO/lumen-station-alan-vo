@@ -410,8 +410,15 @@ def generate_opencode_v2_mcp_config(server_url: str = "http://127.0.0.1:8000", q
     }
 
 
-def generate_pi_mcp_config(server_url: str = "http://127.0.0.1:8000") -> Dict[str, Any]:
+def generate_pi_mcp_config(
+    server_url: str = "http://127.0.0.1:8000", quiet_mode: bool = False,
+) -> Dict[str, Any]:
     """Generate Pi Interactive MCP configuration with abortable execution."""
+    env: Dict[str, Any] = {
+        "LUMEN_TIMEOUT": "300",
+    }
+    if not quiet_mode:
+        env["LUMEN_STATION_URL"] = server_url
     return {
         "mcpServers": {
             "lumen-station": {
@@ -436,10 +443,7 @@ const pollInterval = setInterval(() => {{
 
 server.connect(transport).catch(console.error);
 """],
-                "env": {
-                    "LUMEN_STATION_URL": server_url,
-                    "LUMEN_TIMEOUT": "300",
-                },
+                "env": env,
             }
         }
     }
@@ -578,7 +582,7 @@ def generate_platform_adapter(
     elif platform == "opencode":
         result["configuration"] = generate_opencode_v2_mcp_config(server_url, quiet_mode)
     elif platform == "pi":
-        result["configuration"] = generate_pi_mcp_config(server_url)
+        result["configuration"] = generate_pi_mcp_config(server_url, quiet_mode)
     elif platform == "antigravity":
         result["configuration"] = generate_antigravity_hooks(server_url, quiet_mode)
     elif platform == "codex-cli":
