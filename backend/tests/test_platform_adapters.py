@@ -131,6 +131,19 @@ def test_generate_pi_mcp_config_abortable():
     assert "process.ppid" in args_str
     assert "setInterval" in args_str
     assert "unref" in args_str
+def test_generate_pi_mcp_config_quiet_mode():
+    """Verify quiet mode omits LUMEN_STATION_URL from env."""
+    config_quiet = generate_pi_mcp_config(quiet_mode=True)
+    config_normal = generate_pi_mcp_config(quiet_mode=False)
+
+    # Quiet mode should omit LUMEN_STATION_URL
+    assert "LUMEN_STATION_URL" not in config_quiet["mcpServers"]["lumen-station"]["env"]
+    # Normal mode should include LUMEN_STATION_URL
+    assert "LUMEN_STATION_URL" in config_normal["mcpServers"]["lumen-station"]["env"]
+    assert config_normal["mcpServers"]["lumen-station"]["env"]["LUMEN_STATION_URL"] == "http://127.0.0.1:8000"
+    # Abort handling should still be present
+    args_str = json.dumps(config_quiet["mcpServers"]["lumen-station"]["args"])
+    assert "unref" in args_str
 
 
 def test_generate_antigravity_hooks():
