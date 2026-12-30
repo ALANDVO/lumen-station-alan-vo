@@ -180,6 +180,18 @@ def test_generate_vscode_copilot_mcp():
     assert "lumen-station" in config["mcp"]["servers"]
 
 
+def test_generate_vscode_copilot_mcp_quiet_mode():
+    """Verify quiet mode omits LUMEN_STATION_URL from env."""
+    config_quiet = generate_vscode_copilot_mcp(quiet_mode=True)
+    config_normal = generate_vscode_copilot_mcp(quiet_mode=False)
+
+    # Quiet mode should omit env
+    assert 'env' not in config_quiet['mcp']['servers']['lumen-station']
+    # Normal mode should include env
+    assert 'env' in config_normal['mcp']['servers']['lumen-station']
+    assert config_normal['mcp']['servers']['lumen-station']['env']['LUMEN_STATION_URL'] == 'http://127.0.0.1:8000'
+    # Command should be unchanged
+    assert config_normal['mcp']['servers']['lumen-station']['command'] == 'npx'
 def test_generate_zed_mcp():
     """Verify Zed Editor MCP configuration."""
     config = generate_zed_mcp()
